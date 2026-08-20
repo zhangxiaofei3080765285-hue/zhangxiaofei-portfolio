@@ -1,0 +1,30 @@
+window.PORTFOLIO_FILES = [
+  [1,"703——709.xlsx","app评分提升项目/小猿周度差评分析/703——709.xlsx","file-01.xlsx",146611,"preview-01.html"],
+  [2,"710——716.xlsx","app评分提升项目/小猿周度差评分析/710——716.xlsx","file-02.xlsx",141878,"preview-02.html"],
+  [3,"717——723.xlsx","app评分提升项目/小猿周度差评分析/717——723.xlsx","file-03.xlsx",195351,"preview-03.html"],
+  [4,"1_副本.html","app评分提升项目/小猿官网优化原型图/1_副本.html","file-04.html",31838],
+  [5,"2_副本.html","app评分提升项目/小猿官网优化原型图/2_副本.html","file-05.html",21772],
+  [6,"3.html","app评分提升项目/小猿官网优化原型图/3.html","file-06.html",24901],
+  [7,"4.html","app评分提升项目/小猿官网优化原型图/4.html","file-07.html",18483],
+  [8,"5.html","app评分提升项目/小猿官网优化原型图/5.html","file-08.html",16318],
+  [9,"小猿官网界面优化prd V1.docx","app评分提升项目/小猿官网界面优化prd V1.docx","file-09.docx",28086,"preview-09.html"],
+  [10,"小猿差评原始池.xlsx","app评分提升项目/小猿月度差评分析/小猿差评原始池.xlsx","file-10.xlsx",69673,"preview-10.html"],
+  [11,"小猿所有维度分析.xlsx","app评分提升项目/小猿月度差评分析/小猿所有维度分析.xlsx","file-11.xlsx",72642,"preview-11.html"],
+  [12,"小猿批搜维度分析.xlsx","app评分提升项目/小猿月度差评分析/小猿批搜维度分析.xlsx","file-12.xlsx",36220,"preview-12.html"],
+  [13,"README.md","codex制作小游戏项目/小游戏原始文件/README.md","file-13.md",1213],
+  [14,"config.js","codex制作小游戏项目/小游戏原始文件/config.js","file-14.js",72],
+  [15,"index.html","codex制作小游戏项目/小游戏原始文件/index.html","file-15.html",5218],
+  [16,"script.js","codex制作小游戏项目/小游戏原始文件/script.js","file-16.js",20685],
+  [17,"style.css","codex制作小游戏项目/小游戏原始文件/style.css","file-17.css",12386],
+  [18,"supabase.sql","codex制作小游戏项目/小游戏原始文件/supabase.sql","file-18.sql",2613],
+  [19,"小游戏链接.docx","codex制作小游戏项目/小游戏链接.docx","file-19.docx",10392,"preview-19.html"],
+  [20,"学习好物tab数据表现.xlsx","学习好物优化项目/学习好物tab数据表现.xlsx","file-20.xlsx",29837,"preview-20.html"],
+  [21,"学习好物优化prd.pdf","学习好物优化项目/学习好物优化prd.pdf","file-21.pdf",2328449],
+  [22,"书籍召回结果输出.xlsx","扫码搜书项目/书籍召回结果输出.xlsx","file-22.xlsx",957968,"preview-22.html"],
+  [23,"利用codex生成的书籍召回html.html","扫码搜书项目/利用codex生成的书籍召回html.html","file-23.html",57105438],
+  [24,"扫码搜书打分细则.png","扫码搜书项目/扫码搜书打分细则.png","file-24.png",270634]
+].map(([index,name,relative,file,size,preview]) => ({
+  index,name,relative,size,
+  file:`assets/files/${file}`,
+  preview:preview ? `assets/previews/${preview}` : `assets/files/${file}`
+}));

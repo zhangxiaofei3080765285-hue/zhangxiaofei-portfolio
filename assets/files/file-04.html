@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小猿搜题官网 - 首页原型 v3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+SC:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --primary:#2E7CF6;      /* 小猿搜题主蓝 */
+  --primary-dark:#1657C4;
+  --deep:#0d2a5c;
+  --accent:#FF7A3D;       /* 橙色行动色 */
+  --bg:#f4f7fb;
+  --border:#e8ecf1;
+  --text:#1a1a1a;
+  --text-2:#6b7280;
+}
+body{font-family:'IBM Plex Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);}
+
+/* ===== 左侧固定：旗下产品栏 ===== */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:96px;
+  background:#fff;border-right:1px solid var(--border);
+  z-index:200;display:flex;flex-direction:column;align-items:center;
+  padding-top:20px;box-shadow:2px 0 12px rgba(0,0,0,0.03);
+}
+.sidebar-title{
+  font-size:11px;color:var(--text-2);text-align:center;
+  line-height:1.4;margin-bottom:18px;padding:0 8px;font-weight:500;
+}
+.sib-item{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  text-decoration:none;color:var(--text-2);padding:14px 0;width:100%;
+  transition:all .2s ease;border-left:3px solid transparent;position:relative;
+}
+.sib-item:hover{background:rgba(46,124,246,.06);color:var(--primary);border-left-color:var(--primary);}
+.sib-icon{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;background:#f0f4fa;transition:transform .2s ease;
+}
+.sib-item:hover .sib-icon{transform:scale(1.1);}
+.sib-name{font-size:12px;font-weight:500;}
+.sib-divider{width:40px;height:1px;background:var(--border);margin:4px 0;}
+
+/* ===== 页面主容器（避开左栏） ===== */
+.page{margin-left:96px;}
+
+/* ===== 顶部导航 ===== */
+.header{
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05);
+  position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);
+}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 40px;}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--primary);letter-spacing:-.5px;cursor:pointer;}
+.logo-badge{width:32px;height:32px;border-radius:9px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.nav{display:flex;align-items:center;gap:6px;}
+.nav-item{position:relative;padding:9px 16px;cursor:pointer;font-size:14px;color:var(--text-2);font-weight:500;border-radius:6px;transition:all .2s ease;}
+.nav-item:hover{color:var(--primary);background:rgba(46,124,246,.05);}
+.trigger{display:flex;align-items:center;gap:6px;}
+.arrow{font-size:9px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.nav-item:hover .arrow{transform:rotate(180deg);}
+.dropdown{
+  position:absolute;top:100%;right:0;background:#fff;border-radius:10px;
+  box-shadow:0 8px 24px rgba(46,124,246,.14);min-width:200px;margin-top:8px;
+  opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:all .28s cubic-bezier(.34,1.56,.64,1);border:1px solid var(--border);overflow:hidden;
+}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+.drop-item{padding:13px 18px;color:var(--text-2);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:10px;border-left:3px solid transparent;transition:all .2s ease;}
+.drop-item:hover{color:var(--primary);background:#f6f9ff;border-left-color:var(--accent);padding-left:22px;}
+.drop-divider{height:1px;background:var(--border);margin:5px 0;}
+/* App下载：二维码下拉 */
+.dropdown-qr{min-width:0;padding:18px 16px;text-align:center;}
+.dropdown-qr img{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto;border-radius:8px;}
+.dropdown-qr .qr-fallback{width:150px;height:150px;margin:0 auto;background:repeating-linear-gradient(45deg,#e8ecf1,#e8ecf1 6px,#fff 6px,#fff 12px);border-radius:8px;display:none;align-items:center;justify-content:center;font-size:11px;color:#aaa;}
+.dropdown-qr .qr-text{margin-top:12px;font-size:13px;color:#333;letter-spacing:1px;font-weight:600;}
+
+/* ===== 内容区 ===== */
+.content{max-width:1200px;margin:0 auto;padding:48px 40px;}
+
+/* Hero */
+.hero{
+  border-radius:20px;padding:60px 56px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#1657C4 0%,#0d2a5c 55%,#2E7CF6 100%);
+  box-shadow:0 16px 44px rgba(22,87,196,.22);display:flex;align-items:center;gap:40px;
+}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,61,.35),transparent 65%);}
+.hero::after{content:'';position:absolute;left:-60px;bottom:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(46,124,246,.4),transparent 65%);}
+.hero-left{flex:1;position:relative;z-index:2;}
+.hero-eyebrow{display:inline-block;color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;background:rgba(255,122,61,.9);border-radius:20px;margin-bottom:20px;}
+.hero-title{font-size:46px;font-weight:700;color:#fff;line-height:1.15;letter-spacing:-1px;margin-bottom:18px;}
+.hero-title .hl{color:#FFB27A;}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.88);line-height:1.85;margin-bottom:16px;max-width:460px;}
+.hero-points{display:flex;gap:22px;margin-bottom:32px;}
+.hero-point{display:flex;flex-direction:column;}
+.hp-num{font-size:26px;font-weight:700;color:#FFB27A;line-height:1;}
+.hp-label{font-size:12px;color:rgba(255,255,255,.75);margin-top:6px;}
+.hero-cta{display:flex;gap:14px;}
+.btn{padding:13px 32px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);text-decoration:none;display:inline-block;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(255,122,61,.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,122,61,.5);}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+/* Hero 右侧手机小样 */
+.hero-phone{position:relative;z-index:2;width:200px;height:400px;border-radius:28px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3);border:8px solid #0b1f42;flex-shrink:0;overflow:hidden;}
+.hp-top{background:var(--primary);height:56px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;gap:6px;}
+.hp-search{margin:16px;height:40px;border-radius:20px;background:#f0f4fa;display:flex;align-items:center;padding:0 14px;color:var(--text-2);font-size:12px;gap:8px;}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;}
+.hp-tile{height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#fff;font-weight:600;}
+
+/* Section 通用 */
+.section{margin-top:72px;}
+.sec-head{text-align:center;margin-bottom:14px;}
+.sec-title{font-size:30px;font-weight:700;letter-spacing:-.5px;position:relative;display:inline-block;}
+.sec-title::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;width:56px;height:4px;background:var(--accent);border-radius:2px;}
+.sec-sub{font-size:14px;color:var(--text-2);margin-top:26px;}
+
+/* 特点卡片 */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;}
+.feat-card{background:#fff;border-radius:14px;padding:30px 26px;border:1px solid var(--border);transition:all .3s ease;position:relative;overflow:hidden;}
+.feat-card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(46,124,246,.12);border-color:var(--primary);}
+.feat-ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--primary),#5fa0ff);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;}
+.feat-card.orange .feat-ic{background:linear-gradient(135deg,var(--accent),#ffab7a);}
+.feat-t{font-size:17px;font-weight:700;margin-bottom:10px;}
+.feat-d{font-size:13px;color:var(--text-2);line-height:1.8;}
+
+/* ===== 手机端界面展示 ===== */
+.screens-wrap{margin-top:48px;}
+.screen-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:30px;flex-wrap:wrap;}
+.screen-tab{padding:9px 22px;border-radius:22px;background:#fff;border:1px solid var(--border);color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s ease;}
+.screen-tab.active,.screen-tab:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.phones-row{display:flex;gap:26px;overflow-x:auto;padding:20px 4px 30px;scroll-behavior:smooth;}
+.phones-row::-webkit-scrollbar{height:8px;}
+.phones-row::-webkit-scrollbar-thumb{background:#cdd6e2;border-radius:4px;}
+
+/* 手机外框 */
+.phone{flex-shrink:0;width:250px;height:520px;border-radius:34px;background:#0b1f42;padding:10px;box-shadow:0 18px 42px rgba(13,42,92,.22);transition:transform .3s ease;position:relative;}
+.phone:hover{transform:translateY(-8px);}
+.phone-screen{width:100%;height:100%;border-radius:26px;background:#f4f7fb;overflow:hidden;position:relative;display:flex;flex-direction:column;}
+.phone-label{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:12px;font-weight:600;padding:4px 16px;border-radius:12px;white-space:nowrap;z-index:5;box-shadow:0 4px 10px rgba(46,124,246,.3);}
+.ps-body{flex:1;overflow:hidden;padding:12px;}
+.ps-nav{height:46px;background:#fff;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;font-size:9px;}
+.ps-nav .n{display:flex;flex-direction:column;align-items:center;gap:2px;color:#9aa5b4;}
+.ps-nav .n.on{color:var(--primary);}
+.ps-nav .n .dot{width:16px;height:16px;border-radius:5px;background:currentColor;opacity:.85;}
+
+/* 手机内小组件 */
+.m-topbar{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:10px;}
+.m-ava{width:22px;height:22px;border-radius:50%;background:var(--primary);}
+.m-tiles{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:10px;}
+.m-tile{height:52px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:8px;font-weight:600;color:#fff;text-align:center;padding:2px;}
+.m-icons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;margin-bottom:12px;}
+.m-ic{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7px;color:var(--text-2);}
+.m-ic .b{width:22px;height:22px;border-radius:8px;background:#e9f0fb;}
+.m-card{background:#fff;border-radius:10px;padding:10px;margin-bottom:9px;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.m-card .ct{font-size:11px;font-weight:700;margin-bottom:4px;}
+.m-card .cs{font-size:8px;color:var(--text-2);}
+.m-banner{border-radius:10px;padding:12px;margin-bottom:10px;color:#fff;}
+.m-price{color:var(--accent);font-weight:700;}
+.m-row{display:flex;gap:8px;}
+.m-row .m-card{flex:1;margin-bottom:0;}
+
+.hint{text-align:center;font-size:12px;color:var(--text-2);margin-top:10px;}
+
+/* 页脚 */
+.footer{background:var(--deep);color:rgba(255,255,255,.6);padding:44px 40px;margin-top:80px;text-align:center;font-size:12px;}
+.footer a{color:#8fbaff;text-decoration:none;margin:0 6px;}
+.footer a:hover{color:#fff;}
+
+/* 响应式 */
+@media(max-width:900px){
+  .sidebar{width:70px;}
+  .page{margin-left:70px;}
+  .hero{flex-direction:column;padding:40px 28px;}
+  .hero-title{font-size:32px;}
+  .feat-grid{grid-template-columns:1fr;}
+  .content{padding:32px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 左侧固定：猿辅导旗下产品 ===== -->
+<aside class="sidebar">
+  <div class="sidebar-title">猿辅导<br>旗下产品</div>
+  <a class="sib-item" href="https://www.yuantiku.com" target="_blank" title="猿题库">
+    <div class="sib-icon">📘</div><div class="sib-name">猿题库</div>
+  </a>
+  <div class="sib-divider"></div>
+  <a class="sib-item" href="https://www.xiaoyuankousuan.com" target="_blank" title="小猿AI / 小猿口算">
+    <div class="sib-icon">🐵</div><div class="sib-name">小猿AI</div>
+  </a>
+  <div class="sib-divider"></div>
+  <a class="sib-item" href="https://www.banmaaike.com" target="_blank" title="斑马">
+    <div class="sib-icon">🦓</div><div class="sib-name">斑马</div>
+  </a>
+  <div class="sib-divider"></div>
+  <a class="sib-item" href="https://www.ybccode.com" target="_blank" title="猿编程">
+    <div class="sib-icon">💻</div><div class="sib-name">猿编程</div>
+  </a>
+</aside>
+
+<div class="page">
+  <!-- ===== 顶部导航 ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo"><span class="logo-badge">🔍</span><span>小猿搜题</span></div>
+      <nav class="nav">
+        <!-- App功能：仅3项 -->
+        <div class="nav-item">
+          <div class="trigger"><span>App功能</span><span class="arrow">▼</span></div>
+          <div class="dropdown">
+            <div class="drop-item"><span>📸</span><span>拍照解题</span></div>
+            <div class="drop-item"><span>✅</span><span>作业检查</span></div>
+            <div class="drop-item"><span>📖</span><span>扫码搜书</span></div>
+          </div>
+        </div>
+        <!-- App介绍：无下拉 -->
+        <div class="nav-item plain"><span>App介绍</span></div>
+        <!-- App下载：悬停展示二维码，无三角形 -->
+        <div class="nav-item">
+          <div class="trigger"><span>App下载</span></div>
+          <div class="dropdown dropdown-qr">
+            <img src="https://solar.fbcontent.cn/s/c65371a6-xyst-qrcode.png" alt="小猿搜题下载二维码"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="qr-fallback">小猿搜题<br>下载二维码</div>
+            <div class="qr-text">手机扫码下载</div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 内容区 ===== -->
+  <div class="content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <span class="hero-eyebrow">中小学生的作业好帮手</span>
+        <h1 class="hero-title">拍一下，<span class="hl">就学会</span></h1>
+        <p class="hero-desc">
+          不会的题拍张照，AI 秒出详细解析；名师视频逐步讲解，
+          帮孩子真正弄懂每一道题。覆盖小初高全学段、1000+ 版本教材。
+        </p>
+        <div class="hero-points">
+          <div class="hero-point"><span class="hp-num">1000+</span><span class="hp-label">教材版本覆盖</span></div>
+          <div class="hero-point"><span class="hp-num">全学段</span><span class="hp-label">小学·初中·高中</span></div>
+          <div class="hero-point"><span class="hp-num">0.1s</span><span class="hp-label">拍照极速识别</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">立即下载 App</a>
+          <a class="btn btn-ghost" href="#screens">查看功能</a>
+        </div>
+      </div>
+      <!-- Hero 右侧手机缩略 -->
+      <div class="hero-phone">
+        <div class="hp-top">🔍 小猿搜题</div>
+        <div class="hp-search">🔎 拍照 / 输入题目搜索</div>
+        <div class="hp-grid">
+          <div class="hp-tile" style="background:linear-gradient(135deg,#4a90f6,#7bb0ff)">📸<span>拍照解题</span></div>
+          <div class="hp-tile" style="background:linear-gradient(135deg,#f6b24a,#ffce7b)">✅<span>作业检查</span></div>
+          <div class="hp-tile" style="background:linear-gradient(135deg,#4ac5f6,#7bd8ff)">🔤<span>拍照翻译</span></div>
+          <div class="hp-tile" style="background:linear-gradient(135deg,#4af6a0,#7bffc0)">➕<span>计算器</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心特点 -->
+    <section class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">小猿搜题，凭什么被家长选择</h2>
+        <p class="sec-sub">拍照解题 · 作业检查 · 扫码搜书，一个 App 解决作业辅导难题</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-ic">📸</div>
+          <div class="feat-t">拍照解题</div>
+          <div class="feat-d">自研 AI 图像识别，拍一张照片 0.1 秒锁定题目，秒出答案与逐步解析，还配名师视频讲思路。</div>
+        </div>
+        <div class="feat-card orange">
+          <div class="feat-ic">✅</div>
+          <div class="feat-t">作业检查</div>
+          <div class="feat-d">整页作业拍一拍，自动批改对错、圈出错题，家长不用逐题核对，孩子的问题一目了然。</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ic">📖</div>
+          <div class="feat-t">扫码搜书</div>
+          <div class="feat-d">扫描教辅书封面条形码，一键匹配全书答案与解析，在用教辅精准搜，参考更权威。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 手机端界面展示 ===== -->
+    <section class="section" id="screens">
+      <div class="sec-head">
+        <h2 class="sec-title">走进小猿搜题 App</h2>
+        <p class="sec-sub">五大核心页面，覆盖搜题、好物、同步学、练习与个人中心</p>
+      </div>
+      <div class="screens-wrap">
+        <div class="screen-tabs">
+          <div class="screen-tab active" onclick="scrollToPhone(0,this)">首页</div>
+          <div class="screen-tab" onclick="scrollToPhone(1,this)">学习好物</div>
+          <div class="screen-tab" onclick="scrollToPhone(2,this)">同步学</div>
+          <div class="screen-tab" onclick="scrollToPhone(3,this)">练习</div>
+          <div class="screen-tab" onclick="scrollToPhone(4,this)">我的</div>
+        </div>
+
+        <div class="phones-row" id="phonesRow">
+
+          <!-- 1. 首页 -->
+          <div class="phone">
+            <div class="phone-label">首页</div>
+            <div class="phone-screen">
+              <div class="ps-body">
+                <div class="m-topbar"><span style="display:flex;align-items:center;gap:4px;"><span class="m-ava"></span>初一/选地区 ▾</span><span>🕘</span></div>
+                <div class="m-tiles">
+                  <div class="m-tile" style="background:linear-gradient(135deg,#5b9bf6,#88b8ff)">📸<span>拍照解题</span></div>
+                  <div class="m-tile" style="background:linear-gradient(135deg,#f6bd5b,#ffd688)">✅<span>作业检查</span></div>
+                  <div class="m-tile" style="background:linear-gradient(135deg,#5bc8f6,#88ddff)">🔤<span>拍照翻译</span></div>
+                  <div class="m-tile" style="background:linear-gradient(135deg,#5bf6a8,#88ffc4)">➕<span>计算器</span></div>
+                </div>
+                <div class="m-icons">
+                  <div class="m-ic"><div class="b"></div>语文作文</div>
+                  <div class="m-ic"><div class="b"></div>试卷下载</div>
+                  <div class="m-ic"><div class="b"></div>初中练习</div>
+                  <div class="m-ic"><div class="b"></div>口算PK</div>
+                  <div class="m-ic"><div class="b"></div>VIP会员</div>
+                  <div class="m-ic"><div class="b"></div>英语单词</div>
+                  <div class="m-ic"><div class="b"></div>课文点读</div>
+                  <div class="m-ic"><div class="b"></div>错题本</div>
+                  <div class="m-ic"><div class="b"></div>每日签到</div>
+                  <div class="m-ic"><div class="b"></div>更多</div>
+                </div>
+                <div class="m-row">
+                  <div class="m-card"><div class="ct">我的教辅 ▸</div><div class="cs">同步在用教辅</div></div>
+                  <div class="m-card"><div class="ct">问小猿 ▸</div><div class="cs">作业/答疑/百科</div></div>
+                </div>
+                <div class="m-card" style="margin-top:9px;"><div class="ct">热门真题试卷</div><div class="cs">可下载打印</div></div>
+              </div>
+              <div class="ps-nav">
+                <div class="n on"><div class="dot"></div>首页</div>
+                <div class="n"><div class="dot"></div>学习好物</div>
+                <div class="n"><div class="dot"></div>同步学</div>
+                <div class="n"><div class="dot"></div>练习</div>
+                <div class="n"><div class="dot"></div>我的</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 学习好物 -->
+          <div class="phone">
+            <div class="phone-label">学习好物</div>
+            <div class="phone-screen">
+              <div class="ps-body">
+                <div class="m-banner" style="background:linear-gradient(135deg,#ff9a4d,#ffca7a);">
+                  <div style="font-size:9px;font-weight:700;background:#fff;color:var(--accent);display:inline-block;padding:2px 8px;border-radius:8px;">App专享价</div>
+                  <div style="font-size:17px;font-weight:700;margin:6px 0 2px;">小猿学练机 S2</div>
+                  <div style="font-size:10px;">12期免息 低至183元/月</div>
+                  <div style="margin-top:8px;background:#fff;color:var(--accent);font-size:10px;font-weight:700;display:inline-block;padding:5px 14px;border-radius:14px;">立即购买 ›</div>
+                </div>
+                <div class="m-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;"><div class="ct">爆款好物 ✦</div><div class="cs">火热抢购中</div></div>
+                  <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+                    <div style="width:52px;height:44px;border-radius:8px;background:linear-gradient(135deg,#ff8a5b,#ffb98a);"></div>
+                    <div><div style="font-size:10px;font-weight:700;">小猿AI学习机 T6 Pro</div><div class="cs">校内同步课国补优惠</div><div class="m-price" style="font-size:13px;margin-top:2px;">¥4999 <span style="color:#bbb;font-size:9px;text-decoration:line-through;">¥5999</span></div></div>
+                  </div>
+                </div>
+                <div style="font-size:12px;font-weight:700;margin:4px 0 8px;">学习机系列</div>
+                <div class="m-row">
+                  <div class="m-card" style="text-align:center;"><div style="width:100%;height:40px;border-radius:8px;background:linear-gradient(135deg,#ff8a5b,#ffb98a);margin-bottom:6px;"></div><div class="ct">X6</div><div class="m-price" style="font-size:12px;">¥3299</div></div>
+                  <div class="m-card" style="text-align:center;"><div style="width:100%;height:40px;border-radius:8px;background:linear-gradient(135deg,#ff8a5b,#ffb98a);margin-bottom:6px;"></div><div class="ct">P60</div><div class="m-price" style="font-size:12px;">¥2499</div></div>
+                </div>
+              </div>
+              <div class="ps-nav">
+                <div class="n"><div class="dot"></div>首页</div>
+                <div class="n on"><div class="dot"></div>学习好物</div>
+                <div class="n"><div class="dot"></div>同步学</div>
+                <div class="n"><div class="dot"></div>练习</div>
+                <div class="n"><div class="dot"></div>我的</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 同步学 -->
+          <div class="phone">
+            <div class="phone-label">同步学</div>
+            <div class="phone-screen">
+              <div class="ps-body">
+                <div style="display:flex;gap:12px;font-size:11px;margin-bottom:10px;"><span style="font-weight:700;color:var(--primary);">同步学</span><span style="color:#9aa5b4;">VIP</span><span style="color:#9aa5b4;">超级VIP</span></div>
+                <div class="m-banner" style="background:linear-gradient(135deg,#4a90f6,#7bb0ff);">
+                  <div style="font-size:16px;font-weight:700;">自研体系课</div>
+                  <div style="font-size:10px;margin-top:4px;">9大课程体系 · 11000+ 总学时</div>
+                  <div style="font-size:9px;margin-top:6px;opacity:.85;">南开 · 清华 · 厦大名师主讲</div>
+                </div>
+                <div style="font-size:12px;font-weight:700;margin-bottom:6px;">精编视频课</div>
+                <div style="display:flex;gap:8px;font-size:9px;color:var(--text-2);margin-bottom:8px;"><span style="color:var(--primary);font-weight:700;">数学</span><span>语文</span><span>英语</span><span>物理</span></div>
+                <div class="m-card"><div class="ct">教材同步课 ›</div><div class="cs">41讲 · 555分钟</div>
+                  <div style="display:flex;gap:6px;margin-top:6px;"><div style="flex:1;height:38px;border-radius:6px;background:#dbe8ff;"></div><div style="flex:1;height:38px;border-radius:6px;background:#dbe8ff;"></div></div>
+                </div>
+                <div class="m-card" style="background:linear-gradient(135deg,#eaf3ff,#f4f9ff);"><div class="ct">小猿专题课 ›</div><div class="cs">50讲 · 248分钟</div></div>
+                <div style="text-align:center;font-size:10px;color:var(--primary);font-weight:700;margin-top:4px;">首月仅需1元 解锁全部内容 →</div>
+              </div>
+              <div class="ps-nav">
+                <div class="n"><div class="dot"></div>首页</div>
+                <div class="n"><div class="dot"></div>学习好物</div>
+                <div class="n on"><div class="dot"></div>同步学</div>
+                <div class="n"><div class="dot"></div>练习</div>
+                <div class="n"><div class="dot"></div>我的</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. 练习 -->
+          <div class="phone">
+            <div class="phone-label">练习</div>
+            <div class="phone-screen">
+              <div class="ps-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div style="display:flex;gap:9px;font-size:11px;color:var(--text-2);"><span style="color:var(--primary);font-weight:700;">数学</span><span>英语</span><span>语文</span><span>物理</span></div>
+                  <div style="font-size:9px;color:var(--text-2);">高三·人教A版 ▾</div>
+                </div>
+                <div class="m-card"><div class="ct">课程同步练</div><div class="cs">13w 人正在练习</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                    <div style="display:flex;gap:8px;align-items:center;"><div style="width:34px;height:34px;border-radius:8px;background:#5b9bf6;"></div><div style="font-size:10px;font-weight:700;">1.1 集合的概念</div></div>
+                    <div style="font-size:9px;color:#fff;background:var(--primary);padding:4px 10px;border-radius:12px;">去练习</div>
+                  </div>
+                </div>
+                <div class="m-card"><div class="ct">VIP知识点讲解</div>
+                  <div style="display:flex;gap:6px;margin-top:8px;align-items:center;"><div style="width:44px;height:40px;border-radius:6px;background:#ffe9c9;"></div><div><div style="font-size:9px;font-weight:700;">集合的含义与表示</div><div class="cs">7个知识点 · 107.6万人在学</div></div></div>
+                </div>
+                <div class="m-card"><div class="ct">试卷下载</div><div class="cs" style="margin-top:6px;">2026年高考数学真题完全解读（全国二卷）</div></div>
+              </div>
+              <div class="ps-nav">
+                <div class="n"><div class="dot"></div>首页</div>
+                <div class="n"><div class="dot"></div>学习好物</div>
+                <div class="n"><div class="dot"></div>同步学</div>
+                <div class="n on"><div class="dot"></div>练习</div>
+                <div class="n"><div class="dot"></div>我的</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. 我的 -->
+          <div class="phone">
+            <div class="phone-label">我的</div>
+            <div class="phone-screen">
+              <div class="ps-body">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><div style="width:38px;height:38px;border-radius:50%;background:var(--primary);"></div><div><div style="font-size:12px;font-weight:700;">未填写昵称</div><div class="cs">升初一 · 填写学校 ›</div></div></div>
+                <div class="m-banner" style="background:linear-gradient(135deg,#f3c66b,#ffe0a0);color:#7a5210;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:14px;font-weight:700;">VIP会员</div><div style="background:#5a3d10;color:#ffe0a0;font-size:9px;padding:4px 12px;border-radius:12px;">立即开通</div></div>
+                  <div style="font-size:9px;margin-top:4px;">开通享海量题目视频精讲</div>
+                  <div style="display:flex;gap:12px;margin-top:8px;font-size:8px;"><span>▶ 题目精讲</span><span>👆 课文点读</span><span>AI 专属视频</span></div>
+                </div>
+                <div class="m-row">
+                  <div class="m-card"><div class="ct">任务中心</div><div class="cs" style="color:var(--accent);">签到得好礼</div></div>
+                  <div class="m-card"><div class="ct">金币商城</div><div class="cs" style="color:var(--accent);">文具头像框兑换</div></div>
+                </div>
+                <div class="m-card" style="margin-top:9px;"><div class="ct">我的工具</div>
+                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;">
+                    <div class="m-ic"><div class="b"></div>错题本</div>
+                    <div class="m-ic"><div class="b"></div>学习记录</div>
+                    <div class="m-ic"><div class="b"></div>收藏夹</div>
+                    <div class="m-ic"><div class="b"></div>AI视频</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-nav">
+                <div class="n"><div class="dot"></div>首页</div>
+                <div class="n"><div class="dot"></div>学习好物</div>
+                <div class="n"><div class="dot"></div>同步学</div>
+                <div class="n"><div class="dot"></div>练习</div>
+                <div class="n on"><div class="dot"></div>我的</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <p class="hint">← 左右滑动查看全部页面，或点击上方标签快速定位 · 这些为矢量还原 mockup，可随时替换为真实截图 →</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p><a href="#privacy">隐私政策</a> | <a href="#terms">服务条款</a> | <a href="#business">商务合作</a></p>
+    <p style="margin-top:16px;">猿辅导在线教育 · 广州九举科技有限公司 © 版权所有 | 粤ICP备2023003336号-10 | 教APP备4402467号</p>
+  </footer>
+</div>
+
+<script>
+function scrollToPhone(idx, el){
+  document.querySelectorAll('.screen-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const row=document.getElementById('phonesRow');
+  const phone=row.querySelectorAll('.phone')[idx];
+  const left=phone.offsetLeft - row.offsetLeft - 20;
+  row.scrollTo({left:left,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b24" />
+  <title>星光接球 · 反应力小游戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>星光接球</span></div>
+      <div class="topbar-right"><span class="status-dot"></span><span>今日挑战</span><span class="divider"></span><span id="current-player">未登录</span><span class="divider"></span><span id="high-score">最高分 0</span></div>
+    </header>
+
+    <section class="hero-copy">
+      <p class="eyebrow">REFLEX ARCADE <span>·</span> 01</p>
+      <h1>接住星光，<em>避开黑洞。</em></h1>
+      <p class="subtitle">上下左右操控光能舱，45 秒内收集更多星星。越到后面，星体下降越快。</p>
+    </section>
+
+    <section class="game-layout">
+      <aside class="stats-panel">
+        <div class="stat-card score-card"><span class="stat-label">当前分数</span><strong id="score">0000</strong><span class="score-flare">✦ 连续接住可获得连击</span></div>
+        <div class="stats-row"><div class="stat-card"><span class="stat-label">剩余时间</span><strong><span id="time">45</span><small> sec</small></strong></div><div class="stat-card"><span class="stat-label">连击</span><strong><span id="combo">0</span><small> x</small></strong></div></div>
+        <div class="mission-card"><div class="mission-title"><span>本局任务</span><span id="mission-count">0 / 20</span></div><div class="progress"><span id="mission-progress"></span></div><p>收集 20 颗星星，解锁「星河漫游者」徽章</p></div>
+        <div class="tip-card"><span class="tip-icon">⌁</span><div><strong>操作提示</strong><p>← → ↑ ↓ 或 WASD 移动<br>手机上拖动光能舱<br><kbd>空格</kbd> 暂停游戏</p></div></div>
+      </aside>
+
+      <div class="stage-wrap">
+        <div class="stage-heading"><span><i></i> LIVE PLAYGROUND</span><span id="stage-message">准备开始</span></div>
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas"></canvas>
+          <div class="scanline"></div>
+          <div class="start-screen" id="start-screen">
+            <div class="orbit-icon"><span>✦</span></div>
+            <p class="small-kicker">READY WHEN YOU ARE</p>
+            <h2>准备好接住<br><span>第一束星光了吗？</span></h2>
+            <p>星星 +10 分 · 黑洞 -10 分</p>
+            <button class="primary-btn" id="start-btn">开始游戏 <span>→</span></button>
+          </div>
+          <div class="pause-badge" id="pause-badge">已暂停</div>
+        </div>
+        <div class="stage-footer"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 移动</span><span><b class="legend-star">✦</b> 星星 +10 <b class="legend-hole">●</b> 黑洞 -10</span></div>
+      </div>
+
+      <aside class="leaderboard-panel">
+        <div class="leaderboard-header"><div><p class="eyebrow">TOP PLAYERS</p><h2>玩家排行榜</h2></div><button class="icon-btn" id="refresh-board" aria-label="刷新排行榜">↻</button></div>
+        <div class="board-status" id="board-status"><span class="status-dot"></span><span>加载排行榜中…</span></div>
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+        <div class="board-footer"><span>仅展示前 100 名</span><button id="change-player-btn">切换玩家</button></div>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>一局很短，再来一局也不妨。</span><button id="sound-btn" aria-label="切换音效">音效 <span>ON</span></button><span>MADE FOR YOUR NEXT 45 SECONDS</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="username-modal" aria-hidden="true">
+    <section class="username-modal" role="dialog" aria-modal="true" aria-labelledby="username-title">
+      <div class="modal-orbit">✦</div>
+      <p class="small-kicker">WELCOME TO THE ARCADE</p>
+      <h2 id="username-title">先给自己取个名字</h2>
+      <p class="modal-copy">你的成绩会出现在排行榜中。用户名不能和其他玩家重复。</p>
+      <form id="username-form">
+        <label for="username-input">玩家名称</label>
+        <input id="username-input" name="username" maxlength="16" autocomplete="nickname" placeholder="2–16 个字，中英文均可" required />
+        <p class="form-error" id="username-error" role="alert"></p>
+        <button class="primary-btn modal-submit" type="submit">进入游戏 <span>→</span></button>
+      </form>
+      <p class="modal-note" id="modal-note">用户名注册后会保存在当前玩家档案中。</p>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

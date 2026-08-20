@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小猿搜题 - 拍照解题</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+SC:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --primary:#2E7CF6;--primary-dark:#1657C4;--deep:#0d2a5c;
+  --accent:#FF7A3D;--bg:#f4f7fb;--border:#e8ecf1;--text:#1a1a1a;--text-2:#6b7280;
+}
+body{font-family:'IBM Plex Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:var(--text);}
+
+/* ===== 左侧固定：旗下产品 ===== */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:96px;background:#fff;border-right:1px solid var(--border);z-index:200;display:flex;flex-direction:column;align-items:center;padding-top:20px;box-shadow:2px 0 12px rgba(0,0,0,.03);}
+.sidebar-title{font-size:11px;color:var(--text-2);text-align:center;line-height:1.4;margin-bottom:18px;padding:0 8px;font-weight:500;}
+.sib-item{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text-2);padding:14px 0;width:100%;transition:all .2s ease;border-left:3px solid transparent;}
+.sib-item:hover{background:rgba(46,124,246,.06);color:var(--primary);border-left-color:var(--primary);}
+.sib-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#f0f4fa;}
+.sib-name{font-size:12px;font-weight:500;}
+.sib-divider{width:40px;height:1px;background:var(--border);margin:4px 0;}
+
+/* ===== 顶部导航 ===== */
+.header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);margin-left:96px;}
+.header-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;}
+.header-left{display:flex;align-items:center;gap:18px;}
+.back-home{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--text-2);font-size:14px;font-weight:500;padding:8px 14px;border-radius:20px;border:1px solid var(--border);transition:all .2s ease;}
+.back-home:hover{color:var(--primary);border-color:var(--primary);background:rgba(46,124,246,.05);}
+.back-home .ico{font-size:15px;}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--primary);}
+.nav-item{padding:9px 16px;cursor:pointer;font-size:14px;color:var(--text-2);font-weight:500;border-radius:6px;transition:all .2s;}
+.nav-item:hover,.nav-item.on{color:var(--primary);background:rgba(46,124,246,.06);}
+
+.page{margin-left:96px;}
+
+/* ===== Hero（作业帮式大渐变头图） ===== */
+.hero{background:linear-gradient(120deg,#2E7CF6 0%,#1657C4 55%,#0d2a5c 100%);position:relative;overflow:hidden;}
+.hero::after{content:'📸';position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:220px;opacity:.08;}
+.hero-inner{max-width:1180px;margin:0 auto;padding:80px 20px 90px;position:relative;z-index:2;}
+.hero-title{font-size:60px;font-weight:700;color:#fff;line-height:1.1;letter-spacing:-1px;}
+.hero-sub{margin-top:30px;}
+.hero-sub p{font-size:26px;color:rgba(255,255,255,.95);font-weight:400;line-height:1.5;}
+.hero-sub p .hl{color:#FFC48A;font-weight:700;}
+/* 二维码盒子 */
+.qr-box{margin-top:56px;width:180px;background:#fff;border-radius:16px;padding:18px 15px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.18);}
+.qr-box img{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto;}
+.qr-box .qr-fallback{width:150px;height:150px;margin:0 auto;background:repeating-linear-gradient(45deg,#e8ecf1,#e8ecf1 6px,#fff 6px,#fff 12px);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;}
+.qr-box .qr-text{margin-top:12px;font-size:14px;color:#333;letter-spacing:1px;font-weight:600;}
+
+/* ===== 交替模块（作业帮式） ===== */
+.module{padding:80px 0;}
+.module:nth-child(odd){background:#F5F9FF;}
+.module:nth-child(even){background:#fff;}
+.module-inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:80px;}
+.module.right .module-inner{flex-direction:row-reverse;}
+.module-text{flex:1;}
+.module-text h3{font-size:42px;font-weight:700;color:var(--text);letter-spacing:-.5px;}
+.short-line{width:52px;height:6px;background:linear-gradient(270deg,var(--primary) 0%,#5fa0ff 100%);border-radius:3px;margin:26px 0;}
+.module.right .short-line{background:linear-gradient(270deg,var(--accent) 0%,#ffab7a 100%);}
+.module-text .sub h4{font-size:20px;color:var(--text-2);font-weight:400;line-height:1.7;margin-bottom:6px;}
+.module-text .tag{display:inline-block;margin-top:22px;background:rgba(46,124,246,.1);color:var(--primary);font-size:14px;font-weight:600;padding:8px 16px;border-radius:8px;}
+.module.right .tag{background:rgba(255,122,61,.12);color:var(--accent);}
+
+/* ===== 手机 mockup ===== */
+.phone{flex:0 0 300px;width:300px;height:620px;border-radius:40px;border:11px solid #1a1a1a;background:#fff;box-shadow:0 20px 50px rgba(13,42,92,.2);overflow:hidden;position:relative;display:flex;flex-direction:column;}
+.phone::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:26px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:30;}
+.p-status{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;font-weight:600;flex-shrink:0;z-index:5;}
+.p-status .r{display:flex;gap:4px;align-items:center;font-size:10px;}
+.p-body{flex:1;overflow:hidden;position:relative;}
+
+/* --- 手机1：拍照界面 --- */
+.cam{height:100%;display:flex;flex-direction:column;background:#cfd4cf;}
+.cam-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;}
+.cam-btn{background:rgba(60,60,60,.55);color:#fff;border-radius:16px;padding:5px 10px;font-size:11px;display:flex;align-items:center;gap:4px;}
+.cam-view{flex:1;margin:4px 10px;background:#e9eae4;border-radius:6px;position:relative;overflow:hidden;padding:12px;font-size:9px;color:#3a3a3a;line-height:1.5;}
+.cam-view .type-tag{background:#7cc47c;color:#fff;font-weight:700;font-size:9px;padding:2px 6px;border-radius:3px;display:inline-block;}
+.cam-view .prob{margin-top:8px;color:#2a2a2a;}
+.cam-view .fig{margin:8px 0;height:44px;border:1px dashed #b8b8b8;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#999;font-size:8px;background:#f3f3ee;}
+.cam-guide{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#5a5a5a;font-weight:700;font-size:13px;text-shadow:0 1px 2px rgba(255,255,255,.6);}
+.cam-guide .g2{font-size:11px;font-weight:400;margin-top:6px;color:#6a6a6a;}
+.cam-mode{display:flex;justify-content:center;gap:6px;padding:6px 0;}
+.cam-mode .m{background:#fff;border-radius:16px;padding:5px 14px;font-size:11px;color:#555;font-weight:600;}
+.cam-mode .m.on{background:#1a1a1a;color:#fff;}
+.cam-tabs{display:flex;justify-content:space-around;padding:6px 4px;background:#1a1a1a;font-size:10px;color:#bdbdbd;}
+.cam-tabs .t.on{color:#fff;font-weight:700;}
+.cam-shutter{background:#1a1a1a;display:flex;align-items:center;justify-content:space-around;padding:12px 0 16px;}
+.cam-shutter .gal{width:30px;height:30px;border-radius:7px;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.cam-shutter .snap{width:58px;height:58px;border-radius:50%;background:var(--primary);border:4px solid #fff;box-shadow:0 0 0 2px var(--primary);}
+.cam-shutter .sp{width:30px;}
+
+/* --- 手机2：搜索结果 --- */
+.res{height:100%;overflow-y:auto;background:#f4f6f8;padding:0 0 60px;}
+.res-top{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#f4f6f8;}
+.res-dots{display:flex;gap:14px;justify-content:center;padding:8px 0;font-size:13px;color:#bbb;font-weight:600;background:#fff;}
+.res-dots .d.on{background:var(--accent);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.res-rtabs{display:flex;gap:8px;padding:10px 12px;background:#fff;overflow-x:auto;}
+.res-rtabs .rt{background:#f0f2f5;border-radius:16px;padding:6px 14px;font-size:11px;color:#666;white-space:nowrap;}
+.res-rtabs .rt.on{background:#fdecd9;color:#c47a2a;font-weight:700;}
+.res-sub{display:flex;gap:18px;padding:10px 14px 0;background:#fff;font-size:13px;color:#999;position:relative;}
+.res-sub .s.on{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary);padding-bottom:6px;}
+.res-sub .badge{position:absolute;top:2px;left:120px;background:#ff4d4f;color:#fff;font-size:8px;padding:1px 5px;border-radius:8px;}
+.res-card{background:#fff;margin:0 0 10px;padding:14px;font-size:12px;color:#222;line-height:1.7;}
+.res-card .q{font-weight:700;}
+.res-card .fig{margin-top:10px;height:70px;border:1px solid #eee;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:9px;position:relative;}
+.res-know{background:#eef4ff;color:var(--primary);margin:0 14px 8px;padding:10px 12px;border-radius:8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.res-feedback{padding:10px 14px;font-size:11px;color:#999;display:flex;justify-content:space-between;background:#fff;border-top:1px solid #f0f0f0;}
+.res-vtitle{font-size:16px;font-weight:700;padding:16px 14px 10px;}
+.res-video{margin:0 14px;border:1px solid #f5e2c9;border-radius:10px;padding:14px;background:#fffdf8;position:relative;}
+.res-video .vbadge{position:absolute;top:0;right:0;background:var(--accent);color:#fff;font-size:9px;padding:3px 8px;border-radius:0 10px 0 10px;font-weight:600;}
+.res-video .q{font-size:11px;color:#333;line-height:1.6;}
+.res-video .play{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;margin:10px auto;}
+.res-video .cmt{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #eee;border-radius:12px;padding:4px 8px;font-size:9px;color:#e07a2a;}
+.res-video .time{position:absolute;bottom:10px;right:14px;background:rgba(0,0,0,.5);color:#fff;font-size:8px;padding:2px 6px;border-radius:4px;}
+.res-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-top:1px solid #f0f0f0;}
+.res-bottom .err{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#666;gap:2px;}
+.res-bottom .again{flex:1;background:var(--primary);color:#fff;border-radius:22px;padding:12px 0;text-align:center;font-size:14px;font-weight:700;}
+
+/* --- 手机3：做笔记 --- */
+.note{height:100%;background:#fff;padding:0 0 70px;position:relative;overflow-y:auto;}
+.note-top{display:flex;align-items:center;justify-content:center;position:relative;padding:12px;font-size:15px;font-weight:700;}
+.note-top .back{position:absolute;left:12px;font-size:16px;color:#333;}
+.note-sec{padding:16px 16px 0;}
+.note-sec .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.note-sec .h .t{font-size:15px;font-weight:700;}
+.note-sec .h .t .req{color:#ff4d4f;font-size:11px;font-weight:400;}
+.note-sec .h .add{font-size:12px;color:var(--primary);}
+.note-tags{display:flex;flex-wrap:wrap;gap:10px;}
+.note-tags .tg{background:#f4f5f7;border-radius:8px;padding:9px 18px;font-size:13px;color:#555;}
+.note-tags .tg.on{background:#eef4ff;color:var(--primary);border:1px solid var(--primary);}
+.note-area{margin:12px 16px 0;background:#f7f8fa;border-radius:10px;padding:14px;min-height:120px;font-size:12px;color:#bbb;line-height:1.6;}
+.note-count{text-align:right;font-size:12px;color:#aaa;padding:0 16px;margin-top:8px;}
+.note-save{position:absolute;bottom:0;left:0;right:0;margin:12px;background:linear-gradient(90deg,#5b9bf6,#2E7CF6);color:#fff;border-radius:24px;padding:14px 0;text-align:center;font-size:15px;font-weight:700;}
+
+.phone-cap{text-align:center;font-size:12px;color:var(--text-2);margin-top:14px;}
+
+/* 页脚 */
+.footer{background:var(--deep);color:rgba(255,255,255,.6);padding:44px 20px;margin-left:96px;text-align:center;font-size:12px;}
+.footer a{color:#8fbaff;text-decoration:none;margin:0 6px;}
+
+@media(max-width:920px){
+  .sidebar{width:64px;}.header,.page,.footer{margin-left:64px;}
+  .hero-title{font-size:38px;}.hero-sub p{font-size:18px;}
+  .module-inner{flex-direction:column !important;gap:36px;}
+  .module-text h3{font-size:30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- 左侧固定：旗下产品 -->
+<aside class="sidebar">
+  <div class="sidebar-title">猿辅导<br>旗下产品</div>
+  <a class="sib-item" href="https://www.yuantiku.com" target="_blank"><div class="sib-icon">📘</div><div class="sib-name">猿题库</div></a>
+  <div class="sib-divider"></div>
+  <a class="sib-item" href="https://www.xiaoyuankousuan.com" target="_blank"><div class="sib-icon">🐵</div><div class="sib-name">小猿AI</div></a>
+  <div class="sib-divider"></div>
+  <a class="sib-item" href="https://www.banmaaike.com" target="_blank"><div class="sib-icon">🦓</div><div class="sib-name">斑马</div></a>
+  <div class="sib-divider"></div>
+  <a class="sib-item" href="https://www.ybccode.com" target="_blank"><div class="sib-icon">💻</div><div class="sib-name">猿编程</div></a>
+</aside>
+
+<!-- 顶部导航 -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="back-home" href="1.html"><span class="ico">‹</span><span>🏠 返回首页</span></a>
+      <div class="logo"><span style="font-size:24px;">🔍</span> 小猿搜题</div>
+    </div>
+    <nav style="display:flex;gap:6px;">
+      <div class="nav-item on">App功能</div>
+      <div class="nav-item">App介绍</div>
+      <div class="nav-item">App下载</div>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">拍照解题</h1>
+      <div class="hero-sub">
+        <p>拍一张题，<span class="hl">0.1 秒出答案</span></p>
+        <p>自研 AI 图像识别，秒速匹配详细解析与名师视频讲解。</p>
+      </div>
+      <!-- 官网现成二维码 -->
+      <div class="qr-box">
+        <img src="https://solar.fbcontent.cn/s/c65371a6-xyst-qrcode.png"
+             alt="小猿搜题下载二维码"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="qr-fallback" style="display:none;">小猿搜题<br>下载二维码</div>
+        <div class="qr-text">手机扫码下载</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 模块1：拍照界面（手机在左） ===== -->
+  <section class="module">
+    <div class="module-inner">
+      <div class="phone">
+        <div class="p-status"><span>7:12</span><span class="r">📶 HD 📶 📶 🔋85</span></div>
+        <div class="p-body">
+          <div class="cam">
+            <div class="cam-top">
+              <span class="cam-btn">‹ 返回</span>
+              <span class="cam-btn">🕘 历史</span>
+            </div>
+            <div class="cam-view">
+              <span class="type-tag">类型2</span> 利用"线"的关系证明平行
+              <div class="prob">5. 如图，已知∠1=∠2，∠3+∠4=180°，试判断 AB 与 EF 的位置关系，并说明理由。</div>
+              <div class="fig">△ 几何图形（AB∥EF 相交线）</div>
+              <div class="prob">6.「2025 四川甘孜州期末」已知：如图，点 F 在 AB 上，EF 交 BD 于 G…</div>
+              <div class="cam-guide">平行纸面拍摄<div class="g2">尽量包含题号信息</div></div>
+            </div>
+            <div class="cam-mode">
+              <span class="m">单题答疑</span>
+              <span class="m on">整页答疑</span>
+            </div>
+            <div class="cam-tabs">
+              <span class="t">拍照翻译</span>
+              <span class="t">扫码搜书</span>
+              <span class="t on">拍照解题</span>
+              <span class="t">作业检查</span>
+              <span class="t">视频讲题</span>
+            </div>
+            <div class="cam-shutter">
+              <span class="gal">🖼</span>
+              <span class="snap"></span>
+              <span class="sp"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="module-text">
+        <h3>对准题目，轻轻一拍</h3>
+        <div class="short-line"></div>
+        <div class="sub">
+          <h4>打开 App 进入"拍照解题"，平行纸面对准题目拍摄，</h4>
+          <h4>支持单题答疑与整页答疑，尽量包含题号识别更准。</h4>
+        </div>
+        <span class="tag">📸 支持印刷体 / 手写体 / 多角度拍摄</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 模块2：搜索结果（手机在右） ===== -->
+  <section class="module right">
+    <div class="module-inner">
+      <div class="phone">
+        <div class="p-status"><span>7:13</span><span class="r">📶 HD 📶 📶 🔋85</span></div>
+        <div class="p-body">
+          <div class="res">
+            <div class="res-top"><span style="font-size:16px;color:#333;">‹</span><span class="cam-btn" style="background:#e9e9e9;color:#333;">使用原图</span></div>
+            <div class="res-dots"><span class="d on">1</span><span class="d">2</span><span class="d">3</span></div>
+            <div class="res-rtabs">
+              <span class="rt on">结果一</span><span class="rt">AI解题</span><span class="rt">结果三</span><span class="rt">结果四</span>
+            </div>
+            <div class="res-sub">
+              <span class="s on">题目</span><span class="s">本题视频</span><span class="s">答案</span>
+              <span class="badge">讲解中</span>
+            </div>
+            <div class="res-card">
+              <div class="q">10. 如图，已知 ∠1=∠2，∠3+∠4=180°，求证：AB∥EF。</div>
+              <div class="fig">△ 图形：A—B / C—D / E—F 平行线与角 1234</div>
+            </div>
+            <div class="res-know">▶ 本题知识点：平行线的判定综合 ›</div>
+            <div class="res-feedback"><span>不是我拍的题？立即反馈来源</span><span>›</span></div>
+            <div class="res-vtitle">本题视频</div>
+            <div class="res-video">
+              <div class="vbadge">📊 讲解中</div>
+              <div class="q">14.(10分) 如图，已知 ∠1=∠2，∠3+∠4=180°，求证：AB∥EF。</div>
+              <div class="play">▶</div>
+              <span class="cmt">🙂 我听明白了!!!</span>
+              <span class="time">02:03</span>
+            </div>
+            <div class="res-bottom">
+              <div class="err">📋<span>已加错题</span></div>
+              <div class="again">再拍一页</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="module-text">
+        <h3>秒出结果，图文视频双解</h3>
+        <div class="short-line"></div>
+        <div class="sub">
+          <h4>0.1 秒识别题目，智能匹配多条结果。</h4>
+          <h4>「题目 / 本题视频 / 答案」三栏切换，还有名师视频逐步讲解，</h4>
+          <h4>并标注本题知识点，真正听懂而非只抄答案。</h4>
+        </div>
+        <span class="tag">⚡ 识别准确率 98%+ · 名师视频讲解</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 模块3：错题本做笔记（手机在左） ===== -->
+  <section class="module">
+    <div class="module-inner">
+      <div class="phone">
+        <div class="p-status"><span>7:13</span><span class="r">📶 HD 📶 📶 🔋85</span></div>
+        <div class="p-body">
+          <div class="note">
+            <div class="note-top"><span class="back">‹</span>做笔记</div>
+            <div class="note-sec">
+              <div class="h"><span class="t">选择学科 <span class="req">(必选)</span></span><span class="add">+ 添加学科</span></div>
+              <div class="note-tags">
+                <span class="tg on">数学</span><span class="tg">语文</span><span class="tg">英语</span><span class="tg">物理</span><span class="tg">化学</span><span class="tg">历史</span><span class="tg">地理</span>
+              </div>
+            </div>
+            <div class="note-sec">
+              <div class="h"><span class="t">选择标签</span><span class="add">+ 添加标签</span></div>
+            </div>
+            <div class="note-sec">
+              <div class="h"><span class="t">笔记</span></div>
+            </div>
+            <div class="note-area">分析错题原因，总结解决方法，让复习效率跳跃起来！</div>
+            <div class="note-count">0/500</div>
+            <div class="note-save">保存</div>
+          </div>
+        </div>
+      </div>
+      <div class="module-text">
+        <h3>一键加错题，随手做笔记</h3>
+        <div class="short-line"></div>
+        <div class="sub">
+          <h4>不懂的题一键加入错题本，按学科、标签自动归类。</h4>
+          <h4>写下错因与解题思路，形成"拍题—听讲—记录—复习"闭环。</h4>
+        </div>
+        <span class="tag">📝 错题自动归类 · 支持自定义标签</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p><a href="#privacy">隐私政策</a> | <a href="#terms">服务条款</a> | <a href="#contact">联系我们</a></p>
+    <p style="margin-top:16px;">猿辅导在线教育 · 广州九举科技有限公司 © 版权所有 | 粤ICP备2023003336号-10 | 教APP备4402467号</p>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+[
+  {
+    "index": 1,
+    "name": "703——709.xlsx",
+    "relative": "app评分提升项目/小猿周度差评分析/703——709.xlsx",
+    "file": "assets/files/file-01.xlsx",
+    "size": 146611,
+    "preview": "assets/previews/preview-01.html"
+  },
+  {
+    "index": 2,
+    "name": "710——716.xlsx",
+    "relative": "app评分提升项目/小猿周度差评分析/710——716.xlsx",
+    "file": "assets/files/file-02.xlsx",
+    "size": 141878,
+    "preview": "assets/previews/preview-02.html"
+  },
+  {
+    "index": 3,
+    "name": "717——723.xlsx",
+    "relative": "app评分提升项目/小猿周度差评分析/717——723.xlsx",
+    "file": "assets/files/file-03.xlsx",
+    "size": 195351,
+    "preview": "assets/previews/preview-03.html"
+  },
+  {
+    "index": 4,
+    "name": "1_副本.html",
+    "relative": "app评分提升项目/小猿官网优化原型图/1_副本.html",
+    "file": "assets/files/file-04.html",
+    "size": 31838,
+    "preview": "assets/files/file-04.html"
+  },
+  {
+    "index": 5,
+    "name": "2_副本.html",
+    "relative": "app评分提升项目/小猿官网优化原型图/2_副本.html",
+    "file": "assets/files/file-05.html",
+    "size": 21772,
+    "preview": "assets/files/file-05.html"
+  },
+  {
+    "index": 6,
+    "name": "3.html",
+    "relative": "app评分提升项目/小猿官网优化原型图/3.html",
+    "file": "assets/files/file-06.html",
+    "size": 24901,
+    "preview": "assets/files/file-06.html"
+  },
+  {
+    "index": 7,
+    "name": "4.html",
+    "relative": "app评分提升项目/小猿官网优化原型图/4.html",
+    "file": "assets/files/file-07.html",
+    "size": 18483,
+    "preview": "assets/files/file-07.html"
+  },
+  {
+    "index": 8,
+    "name": "5.html",
+    "relative": "app评分提升项目/小猿官网优化原型图/5.html",
+    "file": "assets/files/file-08.html",
+    "size": 16318,
+    "preview": "assets/files/file-08.html"
+  },
+  {
+    "index": 9,
+    "name": "小猿官网界面优化prd V1.docx",
+    "relative": "app评分提升项目/小猿官网界面优化prd V1.docx",
+    "file": "assets/files/file-09.docx",
+    "size": 28086,
+    "preview": "assets/previews/preview-09.html"
+  },
+  {
+    "index": 10,
+    "name": "小猿差评原始池.xlsx",
+    "relative": "app评分提升项目/小猿月度差评分析/小猿差评原始池.xlsx",
+    "file": "assets/files/file-10.xlsx",
+    "size": 69673,
+    "preview": "assets/previews/preview-10.html"
+  },
+  {
+    "index": 11,
+    "name": "小猿所有维度分析.xlsx",
+    "relative": "app评分提升项目/小猿月度差评分析/小猿所有维度分析.xlsx",
+    "file": "assets/files/file-11.xlsx",
+    "size": 72642,
+    "preview": "assets/previews/preview-11.html"
+  },
+  {
+    "index": 12,
+    "name": "小猿批搜维度分析.xlsx",
+    "relative": "app评分提升项目/小猿月度差评分析/小猿批搜维度分析.xlsx",
+    "file": "assets/files/file-12.xlsx",
+    "size": 36220,
+    "preview": "assets/previews/preview-12.html"
+  },
+  {
+    "index": 13,
+    "name": "README.md",
+    "relative": "codex制作小游戏项目/小游戏原始文件/README.md",
+    "file": "assets/files/file-13.md",
+    "size": 1213,
+    "preview": "assets/files/file-13.md"
+  },
+  {
+    "index": 14,
+    "name": "config.js",
+    "relative": "codex制作小游戏项目/小游戏原始文件/config.js",
+    "file": "assets/files/file-14.js",
+    "size": 72,
+    "preview": "assets/files/file-14.js"
+  },
+  {
+    "index": 15,
+    "name": "index.html",
+    "relative": "codex制作小游戏项目/小游戏原始文件/index.html",
+    "file": "assets/files/file-15.html",
+    "size": 5218,
+    "preview": "assets/files/file-15.html"
+  },
+  {
+    "index": 16,
+    "name": "script.js",
+    "relative": "codex制作小游戏项目/小游戏原始文件/script.js",
+    "file": "assets/files/file-16.js",
+    "size": 20685,
+    "preview": "assets/files/file-16.js"
+  },
+  {
+    "index": 17,
+    "name": "style.css",
+    "relative": "codex制作小游戏项目/小游戏原始文件/style.css",
+    "file": "assets/files/file-17.css",
+    "size": 12386,
+    "preview": "assets/files/file-17.css"
+  },
+  {
+    "index": 18,
+    "name": "supabase.sql",
+    "relative": "codex制作小游戏项目/小游戏原始文件/supabase.sql",
+    "file": "assets/files/file-18.sql",
+    "size": 2613,
+    "preview": "assets/files/file-18.sql"
+  },
+  {
+    "index": 19,
+    "name": "小游戏链接.docx",
+    "relative": "codex制作小游戏项目/小游戏链接.docx",
+    "file": "assets/files/file-19.docx",
+    "size": 10392,
+    "preview": "assets/previews/preview-19.html"
+  },
+  {
+    "index": 20,
+    "name": "学习好物tab数据表现.xlsx",
+    "relative": "学习好物优化项目/学习好物tab数据表现.xlsx",
+    "file": "assets/files/file-20.xlsx",
+    "size": 29837,
+    "preview": "assets/previews/preview-20.html"
+  },
+  {
+    "index": 21,
+    "name": "学习好物优化prd.pdf",
+    "relative": "学习好物优化项目/学习好物优化prd.pdf",
+    "file": "assets/files/file-21.pdf",
+    "size": 2328449,
+    "preview": "assets/files/file-21.pdf"
+  },
+  {
+    "index": 22,
+    "name": "书籍召回结果输出.xlsx",
+    "relative": "扫码搜书项目/书籍召回结果输出.xlsx",
+    "file": "assets/files/file-22.xlsx",
+    "size": 957968,
+    "preview": "assets/previews/preview-22.html"
+  },
+  {
+    "index": 23,
+    "name": "利用codex生成的书籍召回html.html",
+    "relative": "扫码搜书项目/利用codex生成的书籍召回html.html",
+    "file": "assets/files/file-23.html",
+    "size": 57105438,
+    "preview": "assets/files/file-23.html"
+  },
+  {
+    "index": 24,
+    "name": "扫码搜书打分细则.png",
+    "relative": "扫码搜书项目/扫码搜书打分细则.png",
+    "file": "assets/files/file-24.png",
+    "size": 270634,
+    "preview": "assets/files/file-24.png"
+  }
+]
